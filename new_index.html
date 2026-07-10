@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thirilojanan Keerthi · Geospatial Research</title>
+<meta name="description" content="Portfolio of Thirilojanan Keerthi · GIS, Remote Sensing & Geospatial Machine Learning Researcher, University of Moratuwa.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#0e1a18;
+    --ink-soft:#132420;
+    --paper:#eef0e2;
+    --paper-dim:#dfe3d0;
+    --line:#3a5049;
+    --mint:#cfe4d6;
+    --heat:#d4a24c;
+    --water:#4fa6a6;
+    --forest:#7ca982;
+    --clay:#b5624a;
+    --max-w:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--heat);color:var(--ink);}
+
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  .wrap{max-width:var(--max-w);margin:0 auto;padding:0 28px;}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 28px;
+    background:linear-gradient(var(--ink) 60%, transparent);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.03em;
+  }
+  nav .coord{color:var(--mint);opacity:0.75;}
+  nav .links{display:flex;gap:22px;}
+  nav .links a{text-decoration:none;color:var(--paper);opacity:0.8;transition:opacity .2s, color .2s;position:relative;}
+  nav .links a:hover{opacity:1;color:var(--heat);}
+  nav .links a:focus-visible, a:focus-visible{outline:2px solid var(--heat);outline-offset:3px;}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    position:relative;
+    padding-top:90px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--water);
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--water);display:inline-block;}
+  h1.title{
+    font-size:clamp(2.6rem, 5.6vw, 4.4rem);
+    line-height:1.04;
+    color:var(--paper);
+  }
+  h1.title em{
+    font-style:italic;
+    color:var(--forest);
+  }
+  .role-line{
+    margin-top:20px;
+    font-size:1.05rem;
+    color:var(--mint);
+    max-width:46ch;
+  }
+  .hero-stats{
+    display:flex;gap:28px;
+    margin-top:34px;
+    flex-wrap:wrap;
+  }
+  .stat{font-family:'IBM Plex Mono',monospace;}
+  .stat b{display:block;font-size:1.5rem;color:var(--heat);font-weight:500;}
+  .stat span{font-size:11.5px;color:var(--mint);opacity:0.7;letter-spacing:0.04em;text-transform:uppercase;}
+
+  .degree-list{
+    list-style:none;margin:22px 0 0;padding:0;
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .degree-list li{
+    color:var(--mint);opacity:0.85;padding-left:16px;position:relative;
+  }
+  .degree-list li::before{
+    content:'';position:absolute;left:0;top:6px;width:7px;height:7px;background:var(--heat);
+  }
+  blockquote.quote{
+    margin:26px 0 0;padding:16px 0 16px 20px;
+    border-left:2px solid var(--forest);
+    font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;
+    color:var(--paper);opacity:0.95;max-width:52ch;
+  }
+  .cta-row{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;letter-spacing:0.03em;
+    padding:12px 20px;
+    border:1px solid var(--line);
+    text-decoration:none;
+    color:var(--paper);
+    transition:background .2s, color .2s, border-color .2s;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn.primary{background:var(--forest);color:var(--ink);border-color:var(--forest);}
+  .btn:hover{border-color:var(--heat);color:var(--heat);}
+  .btn.primary:hover{background:var(--heat);color:var(--ink);border-color:var(--heat);}
+
+  /* ---------- Layer panel (signature element) ---------- */
+  .panel{
+    background:var(--ink-soft);
+    border:1px solid var(--line);
+    padding:22px;
+  }
+  .panel-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;
+    color:var(--mint);opacity:0.8;letter-spacing:0.06em;text-transform:uppercase;
+    margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);
+  }
+
+  /* ---------- Section scaffolding ---------- */
+  section{padding:110px 0;position:relative;}
+  .ruler{
+    display:flex;align-items:center;gap:14px;margin-bottom:56px;
+  }
+  .ruler .idx{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--heat);letter-spacing:0.06em;}
+  .ruler .ln{flex:1;height:1px;background:var(--line);}
+  .ruler h2{font-size:clamp(1.6rem,3vw,2.3rem);white-space:nowrap;}
+
+  .lede{max-width:64ch;color:var(--mint);opacity:0.9;font-size:1.02rem;margin-bottom:44px;}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .about-grid p{color:var(--paper);opacity:0.92;margin:0 0 16px;}
+  .fact-list{list-style:none;margin:0;padding:0;font-family:'IBM Plex Mono',monospace;font-size:13px;}
+  .fact-list li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:16px;}
+  .fact-list li span:first-child{color:var(--mint);opacity:0.7;}
+  .fact-list li span:last-child{text-align:right;color:var(--paper);}
+
+  /* Research focus cards */
+  .focus-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .focus-card{
+    background:var(--ink);padding:26px 22px;min-height:190px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    transition:background .25s;
+  }
+  .focus-card:hover{background:var(--ink-soft);}
+  .focus-card .tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;opacity:0.65;}
+  .focus-card h3{font-size:1.15rem;margin:14px 0 8px;line-height:1.25;}
+  .focus-card p{font-size:13.5px;color:var(--mint);opacity:0.85;margin:0;}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:7px;}
+
+  /* Timeline */
+  .timeline{border-left:1px solid var(--line);margin-left:6px;}
+  .tl-item{position:relative;padding:0 0 40px 34px;}
+  .tl-item::before{
+    content:'';position:absolute;left:-5px;top:4px;
+    width:9px;height:9px;background:var(--heat);
+    transform:rotate(45deg);
+  }
+  .tl-item .when{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--water);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px;}
+  .tl-item h3{font-size:1.15rem;margin-bottom:4px;}
+  .tl-item .org{color:var(--mint);opacity:0.75;font-size:13.5px;margin-bottom:10px;}
+  .tl-item p{margin:0;font-size:14px;opacity:0.9;}
+
+  /* Publications */
+  .pub-year-group{margin-bottom:34px;}
+  .pub-year{
+    font-family:'IBM Plex Mono',monospace;color:var(--heat);
+    font-size:13px;letter-spacing:0.08em;margin-bottom:14px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .pub-year::after{content:'';flex:1;height:1px;background:var(--line);}
+  .pub-list{list-style:none;margin:0;padding:0;}
+  .pub-list li{
+    padding:14px 0;border-bottom:1px solid rgba(58,80,73,0.5);
+    font-size:14.5px;
+  }
+  .pub-list li:last-child{border-bottom:none;}
+  .pub-list .venue{display:block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--mint);opacity:0.65;margin-top:4px;}
+
+  /* Skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;}
+  .skill-group h3{font-size:1rem;margin-bottom:14px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;color:var(--water);font-weight:400;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    padding:6px 12px;border:1px solid var(--line);color:var(--mint);
+  }
+
+  /* Contact / footer */
+  footer{
+    padding:90px 0 50px;
+    border-top:1px solid var(--line);
+  }
+  .contact-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px;}
+  footer h2{font-size:clamp(2rem,4.5vw,3rem);max-width:12ch;}
+  .contact-links{display:flex;flex-direction:column;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:14px;}
+  .contact-links a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .2s,color .2s;}
+  .contact-links a:hover{color:var(--heat);border-color:var(--heat);}
+  .fine{margin-top:70px;display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mint);opacity:0.5;flex-wrap:wrap;gap:10px;}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;gap:30px;}
+    .focus-grid{grid-template-columns:1fr;}
+    .skill-grid{grid-template-columns:1fr;}
+    nav .links{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="coord">6.9271°N, 79.8612°E · COLOMBO</span>
+  <div class="links">
+    <a href="#focus">Research</a>
+    <a href="#experience">Experience</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Research Scholar | GIS Enthusiast | Mining Engineer | Motivational Speaker | Bilateral Amputee</div>
+      <h1 class="title">Thirilojanan<br><em>Keerthi</em></h1>
+
+      <ul class="degree-list">
+        <li>MPhil Reading, University of Moratuwa</li>
+        <li>MSc in GIS &amp; Remote Sensing, University of Sri Jayewardenepura</li>
+        <li>Diploma in GIS &amp; Remote Sensing, University of Sri Jayewardenepura</li>
+        <li>BSc Eng. (Hons) in Earth Resources Engineering, University of Moratuwa</li>
+      </ul>
+
+      <p class="role-line">20+ completed projects and publications across international conferences, with 4+ years demonstrating GIS practicals to undergraduate and postgraduate students.</p>
+
+      <blockquote class="quote">"My intention is to utilise GIS to its fullest, with available open datasets, to find solutions for everyday problems."</blockquote>
+
+      <p class="role-line">I am a differently abled person, and I live to win every hurdle. Disability is not a hindrance, it is simply a different starting point.</p>
+
+      <div class="cta-row">
+        <a class="btn primary" href="#publications">View publications</a>
+        <a class="btn" href="mailto:keerthilojan@gmail.com">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span>credentials</span>
+        <span>UOM / USJP</span>
+      </div>
+      <ul class="fact-list">
+        <li><span>Degree</span><span>MPhil (Reading)</span></li>
+        <li><span>Degree</span><span>MSc GIS &amp; Remote Sensing</span></li>
+        <li><span>Degree</span><span>Diploma GIS &amp; Remote Sensing</span></li>
+        <li><span>Degree</span><span>BSc Eng. Hons, Earth Resources</span></li>
+      </ul>
+      <div class="hero-stats">
+        <div class="stat"><b>20+</b><span>Projects</span></div>
+        <div class="stat"><b>16+</b><span>Publications</span></div>
+        <div class="stat"><b>4+</b><span>Years teaching GIS</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="ruler"><span class="idx">01</span><div class="ln"></div><h2>About</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm an engineering graduate specialising in Remote Sensing and GIS, currently completing an MPhil at the University of Moratuwa and finishing an MSc in GIS & Remote Sensing at the University of Sri Jayewardenepura. My work sits between geospatial analysis and machine learning, turning satellite imagery and spatial data into models that support real infrastructure and environmental decisions.</p>
+        <p>Recent work spans light rail corridor and terminal optimisation for the Colombo Metropolitan Area, machine-learning-based PM2.5 air quality monitoring, and multi-model flood risk zonation validated against real cyclone events. I prefer desk-based, computational research: GIS-MCDA, AHP-Fuzzy integration, and ensemble ML (Random Forest, XGBoost, Gradient Boosting) are the tools I reach for most.</p>
+      </div>
+      <ul class="fact-list">
+        <li><span>Current</span><span>MPhil, Earth Resources Eng. · UoM</span></li>
+        <li><span>Also</span><span>MSc GIS & Remote Sensing · USJ</span></li>
+        <li><span>Role</span><span>Research Assistant, Dept. of Earth Resources Eng.</span></li>
+        <li><span>Based in</span><span>Colombo, Sri Lanka</span></li>
+        <li><span>Memberships</span><span>IEEE GRSS, ISPRS, IESL, ECSL</span></li>
+        <li><span>Core tools</span><span>ArcGIS Pro, QGIS, GEE, Python, R</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- RESEARCH FOCUS -->
+  <section id="focus">
+    <div class="ruler"><span class="idx">02</span><div class="ln"></div><h2>Research focus</h2></div>
+    <p class="lede">Five broad themes connect published work and ongoing thesis research.</p>
+    <div class="focus-grid">
+      <div class="focus-card">
+        <span class="tag"><span class="dot" style="background:#4fa6a6"></span>Theme</span>
+        <div>
+          <h3>Water Resources Management</h3>
+          <p>Satellite-based monitoring of reservoirs, surface water availability and groundwater potential to support sustainable water security planning.</p>
+        </div>
+      </div>
+      <div class="focus-card">
+        <span class="tag"><span class="dot" style="background:#b5624a"></span>Theme</span>
+        <div>
+          <h3>Environmental Monitoring</h3>
+          <p>Machine learning and remote sensing applied to air quality estimation and long-term land cover change, including forest and vegetation loss.</p>
+        </div>
+      </div>
+      <div class="focus-card">
+        <span class="tag"><span class="dot" style="background:#d4a24c"></span>Theme</span>
+        <div>
+          <h3>Transport Planning</h3>
+          <p>Multi-criteria and machine-learning frameworks for optimising transit corridors and terminal locations in rapidly growing urban regions.</p>
+        </div>
+      </div>
+      <div class="focus-card">
+        <span class="tag"><span class="dot" style="background:#7ca982"></span>Theme</span>
+        <div>
+          <h3>Urban Development</h3>
+          <p>Spatial assessment of urban heat and green space to identify priority zones for cooling, liveability and sustainable city growth.</p>
+        </div>
+      </div>
+      <div class="focus-card">
+        <span class="tag"><span class="dot" style="background:#3ea6a6"></span>Theme</span>
+        <div>
+          <h3>Resource Management</h3>
+          <p>Spatial planning for rooftop solar and rainwater harvesting potential, alongside rehabilitation planning for mining-affected land.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="ruler"><span class="idx">03</span><div class="ln"></div><h2>Experience</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="when">Aug 2024 · Current</div>
+        <h3>Research Assistant</h3>
+        <div class="org">Dept. of Earth Resources Engineering, University of Moratuwa</div>
+        <p>Leading GIS/remote sensing work on LRT path optimisation and terminal siting for the Colombo Metropolitan Area; supporting departmental GIS consultation and undergraduate research.</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">Aug 2024</div>
+        <h3>Visiting Instructor</h3>
+        <div class="org">Dept. of Earth Resources Engineering, University of Moratuwa</div>
+        <p>Delivered GIS & Remote Sensing practicals for undergraduate and MSc students, covering spatial statistics, digital image processing, GPS and space technology.</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">Aug 2022 · Aug 2024</div>
+        <h3>Temporary Instructor</h3>
+        <div class="org">Dept. of Earth Resources Engineering, University of Moratuwa</div>
+        <p>Practicals and tutorials in GIS, digital image processing and GPS/space technology; hands-on training in ArcGIS, QGIS, ERDAS, ENVI, Python and R.</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">Feb 2022 · Jul 2022</div>
+        <h3>Data Analyst</h3>
+        <div class="org">Span IT Solutions (Pvt) Ltd.</div>
+        <p>Collected, validated and analysed data with Excel, SQL, Power BI, R and Python; built web interfaces with JavaScript and HTML.</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">Jun 2019 · Dec 2019</div>
+        <h3>Engineer Intern</h3>
+        <div class="org">Center for Urban Water, Ministry of Megapolis & Western Development</div>
+        <p>WebGIS and hydrodynamic monitoring systems for the "GIS for Flood Safe and Livable City" project in Colombo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="ruler"><span class="idx">04</span><div class="ln"></div><h2>Publications</h2></div>
+    <p class="lede">A selection of conference and journal papers, most recent first.</p>
+
+    <div class="pub-year-group">
+      <div class="pub-year">2026</div>
+      <ul class="pub-list">
+        <li>Selecting Suitable Building Rooftops for Rainfall Harvesting in the Northern Province, Sri Lanka<span class="venue">IEEE M2GARSS 2026 · April 2026</span></li>
+        <li>Spatial Temporal Analysis of Forest Cover Loss in Anuradhapura District (2000-2024) using Google Earth Engine<span class="venue">IEEE M2GARSS 2026 · April 2026</span></li>
+        <li>Spatial Evaluation of Groundwater Potential in Trincomalee District: A Path Toward Sustainable Water Security<span class="venue">ICSD 2026 · February 2026</span></li>
+      </ul>
+    </div>
+
+    <div class="pub-year-group">
+      <div class="pub-year">2025</div>
+      <ul class="pub-list">
+        <li>An Integrated Geospatial Framework for Optimal LRT Route and Station Planning in the Colombo Metropolitan Area<span class="venue">IEEE GRSS AGERS 2025 · December 2025</span></li>
+        <li>Integrating Albedo and Remote Sensing Indices to Assess Urban Heat and Greening Priorities in Trincomalee<span class="venue">ERU Symposium 2025, University of Moratuwa · December 2025</span></li>
+        <li>Assessing Rooftop Solar PV Potential and Suitability through Integrated Spatial Analysis in Trincomalee District<span class="venue">ICSBE 2025, Kandy · December 2025</span></li>
+        <li>Spatial Assessment of Rooftop Solar Photovoltaic Potential and CO₂ Savings in Arasadi GND Area<span class="venue">YSCMR 2025, Virtual · November 2025</span></li>
+        <li>Geospatial Assessment of Surface Water Availability for Sustainable Water Management in Sri Lanka<span class="venue">ICIET 2025, Colombo · November 2025</span></li>
+        <li>Geospatial Framework to Identify Urban Heat Hotspots and Greening Priority Zones in Trincomalee<span class="venue">1st International Symposium on HIRS 2025 · November 2025</span></li>
+        <li>Geospatial Framework for Locating Optimal LRT Stations in the Colombo Metropolitan Area<span class="venue">ISERME 2025, Colombo · September 2025</span></li>
+        <li>Remote Sensing-Based Assessment of Urban Heat and Green Space Dynamics in Trincomalee Town & Gravets DS Division (2016-2025)<span class="venue">ICCES, University of Peradeniya · September 2025</span></li>
+        <li>Spatially Informed Light Rail Transit Planning for the Colombo Fort - Malabe Corridor<span class="venue">Bolgoda Plains Journal, Vol. 5(1) · August 2025</span></li>
+      </ul>
+    </div>
+
+    <div class="pub-year-group">
+      <div class="pub-year">2021 - 2024</div>
+      <ul class="pub-list">
+        <li>Multi-Sensor Satellite Remote Sensing Data-Based Comparative Assessment of Surface Water Level Dynamics of the Victoria Reservoir<span class="venue">Engineering Research Unit Symposium · January 2024</span></li>
+        <li>Enhancing Operational Strategies in Water Reservoir Management through Satellite Imagery: Temporal Anomalies in Water Surface Variations<span class="venue">ICBR 2024 · January 2024</span></li>
+        <li>Assessment of Rehabilitation Options for Environmental Impacts of Abandoned Mines<span class="venue">ISERME 2021, Colombo · December 2021</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="ruler"><span class="idx">05</span><div class="ln"></div><h2>Skills</h2></div>
+    <div class="skill-grid">
+      <div class="skill-group">
+        <h3>Geospatial & Remote Sensing</h3>
+        <div class="chip-row">
+          <span class="chip">ArcGIS Pro / Desktop</span><span class="chip">QGIS</span><span class="chip">Google Earth Engine</span>
+          <span class="chip">ERDAS Imagine</span><span class="chip">ENVI</span><span class="chip">SNAP</span><span class="chip">Web GIS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Programming & Data</h3>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">R</span><span class="chip">SQL</span>
+          <span class="chip">PostgreSQL / PostGIS</span><span class="chip">Power BI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Modelling</h3>
+        <div class="chip-row">
+          <span class="chip">Random Forest</span><span class="chip">XGBoost</span><span class="chip">Gradient Boosting</span>
+          <span class="chip">AHP / Fuzzy Logic</span><span class="chip">TOPSIS</span><span class="chip">Spatial Statistics</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Memberships</h3>
+        <div class="chip-row">
+          <span class="chip">IEEE GRSS</span><span class="chip">ISPRS</span><span class="chip">IEEE</span>
+          <span class="chip">IESL</span><span class="chip">ECSL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-row">
+      <h2>Let's work on something spatial.</h2>
+      <div class="contact-links">
+        <a href="mailto:keerthilojan@gmail.com">keerthilojan@gmail.com</a>
+        <a href="https://www.linkedin.com/in/thirilojanan-keerthi-b04057153/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.researchgate.net/profile/Thirilojanan-Keerthi" target="_blank" rel="noopener">ResearchGate ↗</a>
+      </div>
+    </div>
+    <div class="fine">
+      <span>Thirilojanan Keerthi © 2026</span>
+      <span>Colombo, Sri Lanka</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
