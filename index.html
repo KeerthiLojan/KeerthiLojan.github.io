@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thirilojanan Keerthi — Geospatial Research</title>
-<meta name="description" content="Portfolio of Thirilojanan Keerthi — GIS, Remote Sensing & Geospatial Machine Learning Researcher, University of Moratuwa.">
+<title>Thirilojanan Keerthi · Geospatial Research</title>
+<meta name="description" content="Portfolio of Thirilojanan Keerthi · GIS, Remote Sensing & Geospatial Machine Learning Researcher, University of Moratuwa.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,6 +113,23 @@
   .stat b{display:block;font-size:1.5rem;color:var(--heat);font-weight:500;}
   .stat span{font-size:11.5px;color:var(--mint);opacity:0.7;letter-spacing:0.04em;text-transform:uppercase;}
 
+  .degree-list{
+    list-style:none;margin:22px 0 0;padding:0;
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .degree-list li{
+    color:var(--mint);opacity:0.85;padding-left:16px;position:relative;
+  }
+  .degree-list li::before{
+    content:'';position:absolute;left:0;top:6px;width:7px;height:7px;background:var(--heat);
+  }
+  blockquote.quote{
+    margin:26px 0 0;padding:16px 0 16px 20px;
+    border-left:2px solid var(--forest);
+    font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;
+    color:var(--paper);opacity:0.95;max-width:52ch;
+  }
   .cta-row{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;}
   .btn{
     font-family:'IBM Plex Mono',monospace;
@@ -140,27 +157,6 @@
     color:var(--mint);opacity:0.8;letter-spacing:0.06em;text-transform:uppercase;
     margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);
   }
-  .map-stage{
-    position:relative;width:100%;aspect-ratio:1/1.05;
-    margin-bottom:16px;
-  }
-  .map-stage svg{width:100%;height:100%;}
-  .layer-list{display:flex;flex-direction:column;gap:2px;}
-  .layer-row{
-    display:flex;align-items:center;gap:10px;
-    padding:9px 4px;
-    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
-    cursor:pointer;
-    border-bottom:1px dashed rgba(207,228,214,0.12);
-  }
-  .layer-row:last-child{border-bottom:none;}
-  .swatch{
-    width:12px;height:12px;flex:none;
-    border:1px solid rgba(238,240,226,0.4);
-  }
-  .layer-row input{accent-color:var(--heat);width:14px;height:14px;flex:none;}
-  .layer-row .lbl{flex:1;color:var(--paper);opacity:0.9;}
-  .layer-row .lbl small{display:block;color:var(--mint);opacity:0.55;font-size:10.5px;text-transform:none;letter-spacing:0;}
 
   /* ---------- Section scaffolding ---------- */
   section{padding:110px 0;position:relative;}
@@ -277,15 +273,21 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">GIS · Remote Sensing · Geospatial ML</div>
+      <div class="eyebrow">Research Scholar | GIS Enthusiast | Mining Engineer | Motivational Speaker | Bilateral Amputee</div>
       <h1 class="title">Thirilojanan<br><em>Keerthi</em></h1>
-      <p class="role-line">MPhil candidate at the University of Moratuwa, building integrated GIS and machine-learning models for transit planning, air quality and environmental risk across Sri Lanka.</p>
 
-      <div class="hero-stats">
-        <div class="stat"><b>16+</b><span>Publications</span></div>
-        <div class="stat"><b>0.777</b><span>R² — PM2.5 model</span></div>
-        <div class="stat"><b>151.56 km</b><span>LRT corridors modelled</span></div>
-      </div>
+      <ul class="degree-list">
+        <li>MPhil Reading, University of Moratuwa</li>
+        <li>MSc in GIS &amp; Remote Sensing, University of Sri Jayewardenepura</li>
+        <li>Diploma in GIS &amp; Remote Sensing, University of Sri Jayewardenepura</li>
+        <li>BSc Eng. (Hons) in Earth Resources Engineering, University of Moratuwa</li>
+      </ul>
+
+      <p class="role-line">20+ completed projects and publications across international conferences, with 4+ years demonstrating GIS practicals to undergraduate and postgraduate students.</p>
+
+      <blockquote class="quote">"My intention is to utilise GIS to its fullest, with available open datasets, to find solutions for everyday problems."</blockquote>
+
+      <p class="role-line">I am a differently abled person, and I live to win every hurdle. Disability is not a hindrance, it is simply a different starting point.</p>
 
       <div class="cta-row">
         <a class="btn primary" href="#publications">View publications</a>
@@ -293,57 +295,21 @@
       </div>
     </div>
 
-    <div class="panel" aria-label="Interactive research layer panel">
+    <div class="panel">
       <div class="panel-head">
-        <span>layers.gis</span>
-        <span id="activeCount">4 / 6 active</span>
+        <span>credentials</span>
+        <span>UOM / USJP</span>
       </div>
-      <div class="map-stage">
-        <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
-          <!-- base landmass silhouette (stylised, not literal) -->
-          <path d="M150 8 C190 10 220 40 232 78 C246 118 250 150 236 190 C226 218 232 250 214 278 C198 302 168 314 148 312 C120 310 96 292 84 266 C68 232 58 200 66 164 C50 140 46 108 62 78 C78 46 112 10 150 8 Z"
-                fill="none" stroke="#3a5049" stroke-width="1.5"/>
-
-          <!-- layer: hydrology -->
-          <path data-layer="water" class="ov" d="M110 90 C130 100 150 96 168 108 C180 128 172 150 152 156 C132 162 112 150 104 132 C98 116 98 100 110 90 Z"
-                fill="#4fa6a6" opacity="0"/>
-          <path data-layer="water" class="ov" d="M96 210 C118 202 142 210 150 230 C156 248 142 264 122 264 C104 264 90 250 90 232 C90 224 92 216 96 210 Z"
-                fill="#4fa6a6" opacity="0"/>
-
-          <!-- layer: urban heat -->
-          <path data-layer="heat" class="ov" d="M150 130 C168 128 182 140 184 158 C186 176 172 190 154 188 C138 186 126 172 128 154 C130 142 138 132 150 130 Z"
-                fill="#b5624a" opacity="0"/>
-
-          <!-- layer: forest cover -->
-          <path data-layer="forest" class="ov" d="M180 60 C204 66 216 88 210 112 C204 134 182 144 164 134 C148 124 144 102 154 84 C160 72 168 64 180 60 Z"
-                fill="#7ca982" opacity="0"/>
-
-          <!-- layer: transit corridors -->
-          <path data-layer="transit" class="ov" d="M118 100 L150 150 L138 230 L128 262" fill="none" stroke="#d4a24c" stroke-width="4" stroke-linecap="round" opacity="0"/>
-          <circle data-layer="transit" class="ov" cx="118" cy="100" r="4" fill="#d4a24c" opacity="0"/>
-          <circle data-layer="transit" class="ov" cx="128" cy="262" r="4" fill="#d4a24c" opacity="0"/>
-
-          <!-- layer: solar rooftop -->
-          <g data-layer="solar" class="ov" opacity="0">
-            <rect x="150" y="200" width="8" height="8" fill="#d4a24c"/>
-            <rect x="164" y="212" width="8" height="8" fill="#d4a24c"/>
-            <rect x="140" y="216" width="8" height="8" fill="#d4a24c"/>
-            <rect x="158" y="228" width="8" height="8" fill="#d4a24c"/>
-          </g>
-
-          <!-- layer: groundwater -->
-          <path data-layer="ground" class="ov" d="M70 150 C86 148 96 160 94 174 C92 188 78 194 66 188 C56 182 54 168 60 158 C63 154 66 151 70 150 Z"
-                fill="#3ea6a6" opacity="0"/>
-        </svg>
-      </div>
-
-      <div class="layer-list" id="layerList">
-        <label class="layer-row"><input type="checkbox" data-target="water" checked><span class="swatch" style="background:#4fa6a6"></span><span class="lbl">Hydrology<small>Water surface & flood dynamics</small></span></label>
-        <label class="layer-row"><input type="checkbox" data-target="heat" checked><span class="swatch" style="background:#b5624a"></span><span class="lbl">Urban heat<small>LST & greening priority zones</small></span></label>
-        <label class="layer-row"><input type="checkbox" data-target="transit" checked><span class="swatch" style="background:#d4a24c"></span><span class="lbl">Transit corridors<small>LRT path & terminal siting</small></span></label>
-        <label class="layer-row"><input type="checkbox" data-target="forest"><span class="swatch" style="background:#7ca982"></span><span class="lbl">Forest cover<small>Deforestation, 2000–2024</small></span></label>
-        <label class="layer-row"><input type="checkbox" data-target="solar" checked><span class="swatch" style="background:#d4a24c"></span><span class="lbl">Rooftop solar<small>PV suitability & CO₂ savings</small></span></label>
-        <label class="layer-row"><input type="checkbox" data-target="ground"><span class="swatch" style="background:#3ea6a6"></span><span class="lbl">Groundwater<small>Potential & security mapping</small></span></label>
+      <ul class="fact-list">
+        <li><span>Degree</span><span>MPhil (Reading)</span></li>
+        <li><span>Degree</span><span>MSc GIS &amp; Remote Sensing</span></li>
+        <li><span>Degree</span><span>Diploma GIS &amp; Remote Sensing</span></li>
+        <li><span>Degree</span><span>BSc Eng. Hons, Earth Resources</span></li>
+      </ul>
+      <div class="hero-stats">
+        <div class="stat"><b>20+</b><span>Projects</span></div>
+        <div class="stat"><b>16+</b><span>Publications</span></div>
+        <div class="stat"><b>4+</b><span>Years teaching GIS</span></div>
       </div>
     </div>
   </div>
@@ -356,12 +322,12 @@
     <div class="ruler"><span class="idx">01</span><div class="ln"></div><h2>About</h2></div>
     <div class="about-grid">
       <div>
-        <p>I'm an engineering graduate specialising in Remote Sensing and GIS, currently completing an MPhil at the University of Moratuwa and finishing an MSc in GIS & Remote Sensing at the University of Sri Jayewardenepura. My work sits between geospatial analysis and machine learning — turning satellite imagery and spatial data into models that support real infrastructure and environmental decisions.</p>
+        <p>I'm an engineering graduate specialising in Remote Sensing and GIS, currently completing an MPhil at the University of Moratuwa and finishing an MSc in GIS & Remote Sensing at the University of Sri Jayewardenepura. My work sits between geospatial analysis and machine learning, turning satellite imagery and spatial data into models that support real infrastructure and environmental decisions.</p>
         <p>Recent work spans light rail corridor and terminal optimisation for the Colombo Metropolitan Area, machine-learning-based PM2.5 air quality monitoring, and multi-model flood risk zonation validated against real cyclone events. I prefer desk-based, computational research: GIS-MCDA, AHP-Fuzzy integration, and ensemble ML (Random Forest, XGBoost, Gradient Boosting) are the tools I reach for most.</p>
       </div>
       <ul class="fact-list">
-        <li><span>Current</span><span>MPhil, Earth Resources Eng. — UoM</span></li>
-        <li><span>Also</span><span>MSc GIS & Remote Sensing — USJ</span></li>
+        <li><span>Current</span><span>MPhil, Earth Resources Eng. · UoM</span></li>
+        <li><span>Also</span><span>MSc GIS & Remote Sensing · USJ</span></li>
         <li><span>Role</span><span>Research Assistant, Dept. of Earth Resources Eng.</span></li>
         <li><span>Based in</span><span>Colombo, Sri Lanka</span></li>
         <li><span>Memberships</span><span>IEEE GRSS, ISPRS, IESL, ECSL</span></li>
@@ -373,48 +339,41 @@
   <!-- RESEARCH FOCUS -->
   <section id="focus">
     <div class="ruler"><span class="idx">02</span><div class="ln"></div><h2>Research focus</h2></div>
-    <p class="lede">Six threads running through recent publications and ongoing thesis work — each one a GIS layer in its own right.</p>
+    <p class="lede">Five broad themes connect published work and ongoing thesis research.</p>
     <div class="focus-grid">
       <div class="focus-card">
-        <span class="tag"><span class="dot" style="background:#d4a24c"></span>Transit planning</span>
+        <span class="tag"><span class="dot" style="background:#4fa6a6"></span>Theme</span>
         <div>
-          <h3>LRT corridor & terminal siting</h3>
-          <p>AHP-Fuzzy-RF integrated framework across 7 corridors (151.56 km, 31 stations) for the Colombo Metropolitan Area; RF validation accuracy above 93%.</p>
+          <h3>Water Resources Management</h3>
+          <p>Satellite-based monitoring of reservoirs, surface water availability and groundwater potential to support sustainable water security planning.</p>
         </div>
       </div>
       <div class="focus-card">
-        <span class="tag"><span class="dot" style="background:#b5624a"></span>Air quality</span>
+        <span class="tag"><span class="dot" style="background:#b5624a"></span>Theme</span>
         <div>
-          <h3>PM2.5 monitoring via ML</h3>
-          <p>XGBoost-based PM2.5 estimation from remote sensing data, Western Province — test R² 0.777, expanding monitoring coverage from 7.4% to 28.6%.</p>
+          <h3>Environmental Monitoring</h3>
+          <p>Machine learning and remote sensing applied to air quality estimation and long-term land cover change, including forest and vegetation loss.</p>
         </div>
       </div>
       <div class="focus-card">
-        <span class="tag"><span class="dot" style="background:#4fa6a6"></span>Flood risk</span>
+        <span class="tag"><span class="dot" style="background:#d4a24c"></span>Theme</span>
         <div>
-          <h3>Multi-model flood zonation</h3>
-          <p>GeoAI-driven AHP + Fuzzy Logic + Random Forest framework, validated against Cyclone Ditwah Sentinel-1 SAR imagery — 99.5% flood-area capture.</p>
+          <h3>Transport Planning</h3>
+          <p>Multi-criteria and machine-learning frameworks for optimising transit corridors and terminal locations in rapidly growing urban regions.</p>
         </div>
       </div>
       <div class="focus-card">
-        <span class="tag"><span class="dot" style="background:#7ca982"></span>Forest & land cover</span>
+        <span class="tag"><span class="dot" style="background:#7ca982"></span>Theme</span>
         <div>
-          <h3>Deforestation dynamics</h3>
-          <p>Spatiotemporal forest-loss analysis for Anuradhapura District (2000–2024) using Hansen Global Forest Change data on Google Earth Engine.</p>
+          <h3>Urban Development</h3>
+          <p>Spatial assessment of urban heat and green space to identify priority zones for cooling, liveability and sustainable city growth.</p>
         </div>
       </div>
       <div class="focus-card">
-        <span class="tag"><span class="dot" style="background:#d4a24c"></span>Renewable energy</span>
+        <span class="tag"><span class="dot" style="background:#3ea6a6"></span>Theme</span>
         <div>
-          <h3>Rooftop solar suitability</h3>
-          <p>Spatial MCDA identifying viable rooftops for solar PV and rainwater harvesting across Trincomalee and Northern Province.</p>
-        </div>
-      </div>
-      <div class="focus-card">
-        <span class="tag"><span class="dot" style="background:#3ea6a6"></span>Water resources</span>
-        <div>
-          <h3>Surface & groundwater dynamics</h3>
-          <p>Satellite-based tracking of reservoir surface variation and groundwater potential mapping for sustainable water security.</p>
+          <h3>Resource Management</h3>
+          <p>Spatial planning for rooftop solar and rainwater harvesting potential, alongside rehabilitation planning for mining-affected land.</p>
         </div>
       </div>
     </div>
@@ -425,7 +384,7 @@
     <div class="ruler"><span class="idx">03</span><div class="ln"></div><h2>Experience</h2></div>
     <div class="timeline">
       <div class="tl-item">
-        <div class="when">Aug 2024 — Current</div>
+        <div class="when">Aug 2024 · Current</div>
         <h3>Research Assistant</h3>
         <div class="org">Dept. of Earth Resources Engineering, University of Moratuwa</div>
         <p>Leading GIS/remote sensing work on LRT path optimisation and terminal siting for the Colombo Metropolitan Area; supporting departmental GIS consultation and undergraduate research.</p>
@@ -434,22 +393,22 @@
         <div class="when">Aug 2024</div>
         <h3>Visiting Instructor</h3>
         <div class="org">Dept. of Earth Resources Engineering, University of Moratuwa</div>
-        <p>Delivered GIS & Remote Sensing practicals for undergraduate and MSc students — spatial statistics, digital image processing, GPS & space technology.</p>
+        <p>Delivered GIS & Remote Sensing practicals for undergraduate and MSc students, covering spatial statistics, digital image processing, GPS and space technology.</p>
       </div>
       <div class="tl-item">
-        <div class="when">Aug 2022 — Aug 2024</div>
+        <div class="when">Aug 2022 · Aug 2024</div>
         <h3>Temporary Instructor</h3>
         <div class="org">Dept. of Earth Resources Engineering, University of Moratuwa</div>
         <p>Practicals and tutorials in GIS, digital image processing and GPS/space technology; hands-on training in ArcGIS, QGIS, ERDAS, ENVI, Python and R.</p>
       </div>
       <div class="tl-item">
-        <div class="when">Feb 2022 — Jul 2022</div>
+        <div class="when">Feb 2022 · Jul 2022</div>
         <h3>Data Analyst</h3>
         <div class="org">Span IT Solutions (Pvt) Ltd.</div>
         <p>Collected, validated and analysed data with Excel, SQL, Power BI, R and Python; built web interfaces with JavaScript and HTML.</p>
       </div>
       <div class="tl-item">
-        <div class="when">Jun 2019 — Dec 2019</div>
+        <div class="when">Jun 2019 · Dec 2019</div>
         <h3>Engineer Intern</h3>
         <div class="org">Center for Urban Water, Ministry of Megapolis & Western Development</div>
         <p>WebGIS and hydrodynamic monitoring systems for the "GIS for Flood Safe and Livable City" project in Colombo.</p>
@@ -465,33 +424,33 @@
     <div class="pub-year-group">
       <div class="pub-year">2026</div>
       <ul class="pub-list">
-        <li>Selecting Suitable Building Rooftops for Rainfall Harvesting in the Northern Province, Sri Lanka<span class="venue">IEEE M2GARSS 2026 — April 2026</span></li>
-        <li>Spatial Temporal Analysis of Forest Cover Loss in Anuradhapura District (2000–2024) using Google Earth Engine<span class="venue">IEEE M2GARSS 2026 — April 2026</span></li>
-        <li>Spatial Evaluation of Groundwater Potential in Trincomalee District: A Path Toward Sustainable Water Security<span class="venue">ICSD 2026 — February 2026</span></li>
+        <li>Selecting Suitable Building Rooftops for Rainfall Harvesting in the Northern Province, Sri Lanka<span class="venue">IEEE M2GARSS 2026 · April 2026</span></li>
+        <li>Spatial Temporal Analysis of Forest Cover Loss in Anuradhapura District (2000-2024) using Google Earth Engine<span class="venue">IEEE M2GARSS 2026 · April 2026</span></li>
+        <li>Spatial Evaluation of Groundwater Potential in Trincomalee District: A Path Toward Sustainable Water Security<span class="venue">ICSD 2026 · February 2026</span></li>
       </ul>
     </div>
 
     <div class="pub-year-group">
       <div class="pub-year">2025</div>
       <ul class="pub-list">
-        <li>An Integrated Geospatial Framework for Optimal LRT Route and Station Planning in the Colombo Metropolitan Area<span class="venue">IEEE GRSS AGERS 2025 — December 2025</span></li>
-        <li>Integrating Albedo and Remote Sensing Indices to Assess Urban Heat and Greening Priorities in Trincomalee<span class="venue">ERU Symposium 2025, University of Moratuwa — December 2025</span></li>
-        <li>Assessing Rooftop Solar PV Potential and Suitability through Integrated Spatial Analysis in Trincomalee District<span class="venue">ICSBE 2025, Kandy — December 2025</span></li>
-        <li>Spatial Assessment of Rooftop Solar Photovoltaic Potential and CO₂ Savings in Arasadi GND Area<span class="venue">YSCMR 2025, Virtual — November 2025</span></li>
-        <li>Geospatial Assessment of Surface Water Availability for Sustainable Water Management in Sri Lanka<span class="venue">ICIET 2025, Colombo — November 2025</span></li>
-        <li>Geospatial Framework to Identify Urban Heat Hotspots and Greening Priority Zones in Trincomalee<span class="venue">1st International Symposium on HIRS 2025 — November 2025</span></li>
-        <li>Geospatial Framework for Locating Optimal LRT Stations in the Colombo Metropolitan Area<span class="venue">ISERME 2025, Colombo — September 2025</span></li>
-        <li>Remote Sensing–Based Assessment of Urban Heat and Green Space Dynamics in Trincomalee Town & Gravets DS Division (2016–2025)<span class="venue">ICCES, University of Peradeniya — September 2025</span></li>
-        <li>Spatially Informed Light Rail Transit Planning for the Colombo Fort – Malabe Corridor<span class="venue">Bolgoda Plains Journal, Vol. 5(1) — August 2025</span></li>
+        <li>An Integrated Geospatial Framework for Optimal LRT Route and Station Planning in the Colombo Metropolitan Area<span class="venue">IEEE GRSS AGERS 2025 · December 2025</span></li>
+        <li>Integrating Albedo and Remote Sensing Indices to Assess Urban Heat and Greening Priorities in Trincomalee<span class="venue">ERU Symposium 2025, University of Moratuwa · December 2025</span></li>
+        <li>Assessing Rooftop Solar PV Potential and Suitability through Integrated Spatial Analysis in Trincomalee District<span class="venue">ICSBE 2025, Kandy · December 2025</span></li>
+        <li>Spatial Assessment of Rooftop Solar Photovoltaic Potential and CO₂ Savings in Arasadi GND Area<span class="venue">YSCMR 2025, Virtual · November 2025</span></li>
+        <li>Geospatial Assessment of Surface Water Availability for Sustainable Water Management in Sri Lanka<span class="venue">ICIET 2025, Colombo · November 2025</span></li>
+        <li>Geospatial Framework to Identify Urban Heat Hotspots and Greening Priority Zones in Trincomalee<span class="venue">1st International Symposium on HIRS 2025 · November 2025</span></li>
+        <li>Geospatial Framework for Locating Optimal LRT Stations in the Colombo Metropolitan Area<span class="venue">ISERME 2025, Colombo · September 2025</span></li>
+        <li>Remote Sensing-Based Assessment of Urban Heat and Green Space Dynamics in Trincomalee Town & Gravets DS Division (2016-2025)<span class="venue">ICCES, University of Peradeniya · September 2025</span></li>
+        <li>Spatially Informed Light Rail Transit Planning for the Colombo Fort - Malabe Corridor<span class="venue">Bolgoda Plains Journal, Vol. 5(1) · August 2025</span></li>
       </ul>
     </div>
 
     <div class="pub-year-group">
-      <div class="pub-year">2021 – 2024</div>
+      <div class="pub-year">2021 - 2024</div>
       <ul class="pub-list">
-        <li>Multi-Sensor Satellite Remote Sensing Data-Based Comparative Assessment of Surface Water Level Dynamics of the Victoria Reservoir<span class="venue">Engineering Research Unit Symposium — January 2024</span></li>
-        <li>Enhancing Operational Strategies in Water Reservoir Management through Satellite Imagery: Temporal Anomalies in Water Surface Variations<span class="venue">ICBR 2024 — January 2024</span></li>
-        <li>Assessment of Rehabilitation Options for Environmental Impacts of Abandoned Mines<span class="venue">ISERME 2021, Colombo — December 2021</span></li>
+        <li>Multi-Sensor Satellite Remote Sensing Data-Based Comparative Assessment of Surface Water Level Dynamics of the Victoria Reservoir<span class="venue">Engineering Research Unit Symposium · January 2024</span></li>
+        <li>Enhancing Operational Strategies in Water Reservoir Management through Satellite Imagery: Temporal Anomalies in Water Surface Variations<span class="venue">ICBR 2024 · January 2024</span></li>
+        <li>Assessment of Rehabilitation Options for Environmental Impacts of Abandoned Mines<span class="venue">ISERME 2021, Colombo · December 2021</span></li>
       </ul>
     </div>
   </section>
@@ -549,25 +508,6 @@
     </div>
   </div>
 </footer>
-
-<script>
-  const boxes = document.querySelectorAll('#layerList input[type="checkbox"]');
-  const countEl = document.getElementById('activeCount');
-
-  function updateLayers(){
-    let active = 0;
-    boxes.forEach(box => {
-      const target = box.dataset.target;
-      const paths = document.querySelectorAll('.ov[data-layer="'+target+'"]');
-      paths.forEach(p => p.setAttribute('opacity', box.checked ? 0.85 : 0));
-      if(box.checked) active++;
-    });
-    countEl.textContent = active + ' / ' + boxes.length + ' active';
-  }
-
-  boxes.forEach(box => box.addEventListener('change', updateLayers));
-  updateLayers();
-</script>
 
 </body>
 </html>
